@@ -6,15 +6,24 @@
 > 本仓库**不包含** KVMem 完整运行包（约 1.37 GB）、第三方二进制或模型权重；只包含**对 KVMem 的修改文件、补丁、三档启动模板，以及完整调优资料**。完整引擎请从 [KVMem 官方 Release](https://github.com/kvmem/kvmem/releases/tag/v0.20.poly2) 获取，再应用本仓库补丁。  
 > 开源协议见 [License & Attribution](#license--attribution开源协议与归属)；KVMem 为 Apache-2.0，PolyStrata 为 MIT。
 
-![KVMem 监控页：24,576/3,072 配置、80 tok/s 档请求统计、RTX 4060 Laptop](screenshots/ui-monitor-final.png)
+![KVMem 监控页：71–73K 上下文档 5 条请求，平均生成 63.2–94.3 tok/s，均值约 79.4](screenshots/ui-monitor-80toks-72k.png)
 
-*本机实测监控页：Balanced 档（24K+3K、auto 1K/1K、Prefill 1,024、MTP3、CPU 视觉）请求 29 输入 / 3 输出，平均生成 39.7 tok/s（短请求，仅作界面/监控验证；正式 3 次中位见下表）。*
+*本机追加监控实测（Host 6 GiB，71–73K 上下文档；2026-12-17 11:10–11:12）：5 条请求平均生成 **75.8 / 94.3 / 89.0 / 63.2 / 74.8 tok/s**（均值 **79.4**，约 80；区间 63.2–94.3），prefill 96–199 tok/s，KVMem 耗时 0.30–0.57s，输出 278–421 tokens；GPU 7.5/8.0 GiB、57°C、19.2W；系统内存 14.8/15.7 GiB、可用 0.95 GiB；RAM 历史缓存 3.8/6.0 GiB。**这说明 ~72K 上下文档也能维持约 80 tok/s 档**；252K 长文仍是 34.9–38.2 tok/s（见下表）。*
+
+<details>
+<summary>另一张：控制台模板替换 + 监控接入验证（短请求 29 输入 / 3 输出，仅验证界面/数据链路）</summary>
+
+![KVMem 监控页：24,576/3,072 配置、RTX 4060 Laptop](screenshots/ui-monitor-final.png)
+
+*短请求冒烟：29 输入 / 3 输出，平均生成 39.7 tok/s（仅验证模板、监控与数据链路，不作为性能依据）。*
+
+</details>
 
 ---
 
 ## ⚠️ “稳定 80 tok/s 最快方案”的实测口径（先看，避免误解）
 
-**80 tok/s 是本机 `daily-speed` 在代码/中短上下文探针的实测峰值：80.8 tok/s（3 次中位）**，不是所有场景、所有上下文长度、所有 16GB 机器的保证。完整口径：
+**80 tok/s 的实测依据有两组**：① 本机 `daily-speed` 代码/中短上下文探针 **80.8 tok/s**（3 次中位）；② 上方 **71–73K 上下文档 5 条请求：63.2–94.3 tok/s，均值 79.4（约 80）**。它不是所有场景、所有上下文长度、所有 16GB 机器的保证。完整口径：
 
 | 场景 | `daily-speed`（最快档） | `agent-balanced`（推荐默认） | `longdoc-quality`（长文档） |
 |---|---:|---:|---:|
@@ -25,13 +34,13 @@
 | 138K 三针召回 | 3/3（TTFT 146.3s） | 未单独测（252K 已测） | 3/3（TTFT 174.4s） |
 | 252K（252,203 tokens）三针召回 | **2/3（漏中间针，不推荐）** | **3/3**（TTFT 241.5s，prefill 1047，decode 34.9） | **3/3**（TTFT 210.6s，prefill 1202，decode 38.2） |
 
-- **80 tok/s 档** = `daily-speed` 的代码/中短上下文峰值 80.8；`agent-balanced` 同场景 77.5。短对话 57.6–64.9、长文 42.8–57.7、252K 长文 34.9–38.2。**256K 长文不是 80 tok/s。**
-- **“稳定”** = 每探针 2 次预热 + 3 次测量取中位；多轮重启复测；25.6K 事实 3/3；252K 三针 3/3（Balanced/Quality）；不是 24×7 压力测试，也不保证所有机器/后台环境。
+- **80 tok/s 档** = 代码探针 80.8（daily）/ 77.5（balanced），以及 71–73K 上下文档 5 条请求均值 79.4（区间 63.2–94.3）；短对话 57.6–64.9、7.3K 长文 42.8–57.7、252K 长文 34.9–38.2。**256K 长文不是 80 tok/s。**
+- **“稳定”** = 每探针 2 次预热 + 3 次测量取中位；多轮重启复测；追加 71–73K 上下文 5 条连续请求 63.2–94.3 tok/s（均值 79.4）；25.6K 事实 3/3；252K 三针 3/3（Balanced/Quality）；不是 24×7 压力测试，也不保证所有机器/后台环境。
 - **“最快”** = 在本机 17 组配置/参数 A/B、30+ 次启动/基准运行中综合最快、最稳；不与其他显卡、模型量化或未测试方案比较。
 - **“4060 8+16G”** = 实测机：RTX 4060 Laptop 8GB（8188 MiB）+ i7-12850HX + 16GB DDR5 **单通道** + NVMe；模型为 **Qwen4-35B-A3B GSQ-RCO IQ3_XXS abliterated**（两片 GGUF + mmproj-BF16，主分片 14.5 GiB，00002 为 10.73 GiB IQ4_NL PLE/Engram 表）。**不是** `UD-Q4_K_M`。
 - **“稳定”的硬件前提**：252K 时系统已用内存 15.8–16.1 GiB / 16.1 GiB；跑 252K 前关闭浏览器等重后台。单通道 16GB 是硬约束；32GB/双通道或 16GB 显存机器的结论会变。
 
-> 结论：日常/代码/中短上下文追求最快 → `daily-speed`（80.8 tok/s 档）；DSH/Agent/多轮/252K 综合默认 → **`agent-balanced`**；接近 256K 长文档 → `longdoc-quality`。三档均已内置到 KVMem 控制台「启动模板 → 内置模板」。
+> 结论：日常/代码/中短上下文追求最快 → `daily-speed`（80.8 tok/s 档）；DSH/Agent/多轮/252K 综合默认 → **`agent-balanced`**；接近 256K 长文档 → `longdoc-quality`。标题“稳定 80 tok/s”对应代码探针 80.8 与 71–73K 上下文档均值 79.4；252K 长文为 34.9–38.2 tok/s。三档均已内置到 KVMem 控制台「启动模板 → 内置模板」。
 
 ---
 
@@ -155,7 +164,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\kvmem-patch\apply-kvmem-pa
 │  ├─ templates/ configs/ results/ logs/ probes/ reference/ screenshots/
 │  ├─ start-*.bat / stop.bat / status.bat / monitor.bat / console_*.py / console_launch.ps1
 │  └─ bench.py / agent_bench.py / agent_needle.py / needle.py / vision_probe.py / ...
-├─ screenshots/                   界面与监控证据（ui-config.png、ui-monitor-final.png 等）
+├─ screenshots/                   界面与监控证据（ui-monitor-80toks-72k.png、ui-config.png、ui-monitor-final.png 等）
 └─ licenses/                      PolyStrata MIT 许可证、KVMem 上游 README
 ```
 
@@ -228,7 +237,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File D:\kvmem-tuning\console_laun
 
 **Unofficial tuning patch + templates for Qwen4-35B-A3B on KVMem v0.20.poly2 / PolyStrata v0.2.20-poly.13, measured on an RTX 4060 Laptop 8GB + 16GB RAM (single-channel) machine.**
 
-- Headline “stable 80 tok/s” refers to the **code/mid-short-context probe: 80.8 tok/s decode** with `daily-speed` (3-run median). Short chat 64.9, 7.3K long text 57.7, Agent 25.6K 3/3 with 31.2s TTFT (`agent-balanced`), 252K 3/3 with 34.9–38.2 tok/s (`agent-balanced`/`longdoc-quality`). **Not an all-scenario guarantee.**
+- Headline “stable 80 tok/s” is backed by two measurements: **80.8 tok/s decode** in the code/mid-short-context probe with `daily-speed` (3-run median), and **63.2–94.3 tok/s (mean 79.4)** across five 71–73K-context requests in the monitor (screenshot above, Host 6 GiB profile). Short chat 64.9, 7.3K long text 57.7, Agent 25.6K 3/3 with 31.2s TTFT (`agent-balanced`), 252K 3/3 with 34.9–38.2 tok/s (`agent-balanced`/`longdoc-quality`). **Not an all-scenario guarantee; 256K long-context decode is not 80 tok/s.**
 - Three tuned profiles replace the built-in PolyStrata recipes: `agent-balanced` (default), `daily-speed` (fastest), `longdoc-quality` (252K). MTP3 kept; auto 1K/1K keep bands beat explicit 4K/8K; CPU vision beats GPU overlay on 8GB; `--ple-direct` enabled.
 - The repo contains the **modified KVMem files (patch)**, templates, and full tuning evidence. It does **not** redistribute the 1.37GB engine package, third-party binaries, or model weights; download official KVMem v0.20.poly2 and apply `kvmem-patch/apply-kvmem-patch.ps1`.
 - License: **Apache-2.0** (following KVMem upstream; our templates/scripts/docs also Apache-2.0); **PolyStrata MIT** notice retained; third-party backends and model weights follow their own licenses. Not affiliated with or endorsed by the KVMem or PolyStrata projects.
