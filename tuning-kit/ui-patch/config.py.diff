@@ -1,0 +1,13 @@
+--- kvmem-orig/config.py
++++ kvmem-patched/config.py
+@@ -135,7 +135,9 @@
+           'radiance': {'--http-threads'}, 'ninfer': {'--threads', '--cuda-graph-allowance-mib'},
+           'polystrata': {'--threads', '--elastic-headroom-mib', '--elastic-physical-reserve-mib',
+                         '--attn-requant', '--expert-swaps', MCP_OPTIONS['polystrata']}}
+-NATIVE_SWITCHES = {'polystrata': {'--elastic-experts', '--elastic-experts-headroom', '--loop-bf16'}}
++# Modified 2026-12-17: allow --ple-direct for the RTX 4060 Laptop 8GB + 16GB tuning kit.
++# See MODIFICATIONS.md / NOTICE in the public tuning repository.
++NATIVE_SWITCHES = {'polystrata': {'--elastic-experts', '--elastic-experts-headroom', '--loop-bf16', '--ple-direct'}}
+ 
+ 
+ def without_secrets(data):

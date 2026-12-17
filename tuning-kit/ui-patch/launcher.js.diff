@@ -1,0 +1,53 @@
+--- kvmem-orig/launcher.js
++++ kvmem-patched/launcher.js
+@@ -1,4 +1,7 @@
+ /* Configuration stays separate from the running service. No shell text is accepted. */
++/* Modified 2026-12-17 for the RTX 4060 Laptop 8GB + 16GB Qwen4-35B-A3B tuning kit:
++   the three built-in PolyStrata recipes are replaced by the measured tuned profiles.
++   See MODIFICATIONS.md / NOTICE in the public tuning repository. */
+ "use strict";
+ (() => {
+   const root = document.querySelector('[data-launch-root]');
+@@ -101,6 +104,16 @@
+     ReasoningEffort:'xhigh',PreserveThinking:true,SpeculativeMode:'mtp',VisionResidency:'cpu',VisionTokens:1024,
+     QueryScorer:'page-softmax',GraphAlpha:0.2,Lrfu:false,ScoreAggregation:'mean',QueryMaxTokens:512,QueryReplayMaxTokens:2048};
+   const ninferDefaultPreset={...commonPreset,Backend:'ninfer',QueryMaxTokens:0,QueryReplayMaxTokens:0,ThinkingMode:'on',ThinkingBudget:0,KvType:'int8',Prefill:256,DraftTokens:4,DraftPolicy:'adaptive',NgramDrafts:31,NgramMinMatch:12,FastPrefill:true,DeviceProfile:'auto',Vision:true};
++  // Machine-tuned KVMem v0.20.poly2 recipes for RTX 4060 Laptop 8GB + 16GB RAM, Qwen4-35B-A3B GSQ-RCO IQ3_XXS.
++  // See D:\kvmem-tuning\REPORT.md and templates/kvmem-qwen4-4060-8g16g.template.json.
++  const tunedPolystrataPreset={...commonPreset,Backend:'polystrata',Context:262144,HostMiB:6144,MaxTokens:8192,
++    KvType:'q8_0',BlockTokens:32,Prefill:1024,VramReserveMiB:256,Concurrency:1,
++    SpeculativeMode:'mtp',DraftTokens:3,DraftPolicy:'adaptive',ThinkingMode:'off',ThinkingBudget:0,ReasoningEffort:'none',
++    PreserveThinking:true,Vision:true,VisionResidency:'cpu',VisionTokens:1024,SinkTokens:'',RecentTokens:'',
++    QueryScorer:'page-softmax',ScoreAggregation:'mean',GraphAlpha:0.2,Lrfu:false,QueryMaxTokens:512,QueryReplayMaxTokens:2048,
++    Model:'D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf',
++    Mmproj:'D:/AI/qwen_model/mmproj-BF16.gguf',
++    WorkerArgs:['--elastic-experts-headroom','--elastic-headroom-mib','128','--elastic-physical-reserve-mib','512','--expert-swaps','128','--threads','16','--ple-direct']};
+   const presets = [
+     {id:'radiance',title:['RX 9000 系列 16GB · 极速档','RX 9000 Series 16GB · Speed'],note:['256K 上下文 · 36K KV · CPU 视觉','256K context · 36K KV · CPU vision'],parameters:{...commonPreset,"Backend":"radiance","Budget":36864,"Reserve":4096,"KvType":"fp8","StateCacheType":"f32","Prefill":256,"SpeculativeMode":"dflash2","DraftTokens":7,"DraftPolicy":"fixed","Vision":true,"ThinkingMode":"on","ThinkingBudget":0,"VramReserveMiB":256,"EmbeddingPlacement":"ram","CpuThreads":8,"VisionCacheMiB":64,"VisionTokens":256,"NgramDrafts":0,"NgramMinMatch":12}},
+     {id:'ninfer-speed',title:['NInfer · 极速档','NInfer · Speed'],
+@@ -119,16 +132,15 @@
+       note:['适用于 Bonsai 2.5 27B T5 Vision，256K 上下文、RK4V4、Host 嵌入和 Overlay 视觉。',
+         'For Bonsai 2.5 27B T5 Vision with 256K context, RK4V4, host embeddings and overlay vision.']},
+     {id:'llamacpp-default',title:['llama.cpp · 默认模板','llama.cpp · Default template'],parameters:{...commonPreset,Backend:'llamacpp',ThinkingMode:'on',KvTypeK:'q8_0',KvTypeV:'q8_0',Prefill:256,DraftTokens:3,DraftPolicy:'fixed',Vision:true}},
+-    {id:'polystrata-default',title:['PolyStrata · 极速档','PolyStrata · Speed'],parameters:{...commonPreset,Backend:'polystrata',Budget:16384,Reserve:2048,ThinkingBudget:8192,ThinkingMode:'on',ReasoningEffort:'medium',KvType:'q8_0',Prefill:1024,SpeculativeMode:'none',DraftTokens:0,DraftPolicy:'fixed',Vision:false,RetainedSessions:2,VramReserveMiB:256,WorkerArgs:['--elastic-experts-headroom','--elastic-headroom-mib','auto','--elastic-physical-reserve-mib','512']},
+-      note:['6 GB+ 通用（Qwen4 等）· 16K 驻留 · 8K 思考上限 · 2K 预留，侧重速度','6 GB+ (Qwen4, etc.) · 16K budget · 8K thinking cap · 2K reserve, prioritizes speed']},
+-    {id:'polystrata-quality',title:['PolyStrata · 质量档','PolyStrata · Quality'],parameters:{...commonPreset,Backend:'polystrata',Budget:32768,Reserve:4096,SinkTokens:8192,RecentTokens:8192,CacheMinTokens:2048,ThinkingBudget:16384,ThinkingMode:'on',ReasoningEffort:'medium',KvType:'q8_0',Prefill:2048,SpeculativeMode:'none',DraftTokens:0,DraftPolicy:'fixed',Vision:false,RetainedSessions:4,VramReserveMiB:256,WorkerArgs:['--elastic-experts-headroom','--elastic-headroom-mib','auto','--elastic-physical-reserve-mib','512']},
+-      note:['6 GB+ 通用 · 32K 驻留 · 16K 思考上限 · 8K+8K 首尾保留 · 3 空闲会话，侧重长思考与 Agent 多轮','6 GB+ · 32K budget · 16K thinking cap · 8K sink + 8K recent · 3 idle sessions, better for Agents & long thinking']},
+-    {id:'polystrata-inkling2-16gb',title:['PolyStrata · Inkling 2 Mini · 16GB 加速版','PolyStrata · Inkling 2 Mini · 16GB Fast (dSpark)'],
+-      parameters:{...commonPreset,Backend:'polystrata',Context:262144,Budget:16384,Reserve:2048,HostMiB:12288,
+-        KvType:'q8_0',Prefill:1024,ThinkingMode:'on',ThinkingBudget:0,ReasoningEffort:'medium',
+-        SpeculativeMode:'mtp',DraftTokens:3,DraftPolicy:'adaptive',ModelAlias:'kvmem-polystrata-inkling2',Vision:false,
+-        RetainedSessions:2,VramReserveMiB:256,WorkerArgs:[]},
+-      note:['16GB 显卡 · 16K 驻留 · 2K 预留 · dSpark 加速（需另选 dSpark GGUF）','16GB GPU · 16K budget · 2K reserve · dSpark MTP (select matching dSpark GGUF)']},
++    {id:'polystrata-default',title:['PolyStrata · 日常均衡（推荐）','PolyStrata · Daily Balanced (Recommended)'],
++      parameters:{...tunedPolystrataPreset,Budget:24576,Reserve:3072,CacheMinTokens:2048,RetainedSessions:3,Prefill:1024},
++      note:['本机调优默认 · 24K+3K · 2 空闲会话（共 3）· MTP3 · CPU 视觉 · 252K 3/3；适合 DSH/Agent 多轮','Tuned default for this PC · 24K+3K · 2 idle sessions (3 total) · MTP3 · CPU vision · 3/3 at 252K; best for Agents']},
++    {id:'polystrata-quality',title:['PolyStrata · 长文档 256K','PolyStrata · LongDoc 256K'],
++      parameters:{...tunedPolystrataPreset,Budget:32768,Reserve:4096,CacheMinTokens:2048,RetainedSessions:3,Prefill:2048},
++      note:['本机长文档档 · 32K+4K · P=2048 · 2 空闲会话 · 252K 3/3（TTFT 210.6s）；短/代码较慢','Long-document profile · 32K+4K · P=2048 · 2 idle sessions · 3/3 at 252K (TTFT 210.6s); slower for short/code']},
++    {id:'polystrata-daily',title:['PolyStrata · 日常极速','PolyStrata · Daily Speed'],
++      parameters:{...tunedPolystrataPreset,Budget:16384,Reserve:2048,RetainedSessions:1,Prefill:1024},
++      note:['本机日常最快 · 16K+2K · MTP3 · CPU 视觉 · 138K 3/3；252K 只 2/3，不要用于 256K','Fastest daily profile · 16K+2K · MTP3 · CPU vision · 3/3 at 138K; only 2/3 at 252K, not for 256K']},
+     ...['ninfer','llamacpp'].map(backend=>({
+       id:backend+'-layerwise',title:[backend+' · 分层召回',backend+' · Layerwise'],
+       note:['文本、无草稿起点；仍需当前 worker 确认该组合。','Text without drafts; the selected worker must qualify this combination.'],

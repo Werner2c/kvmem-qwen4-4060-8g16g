@@ -1,0 +1,24 @@
+KVMem tuning kit for RTX 4060 Laptop 8GB + 16GB RAM / Qwen4-35B-A3B
+Copyright (c) 2026 Werner2c (repository maintainer / tuning author)
+
+This repository is an unofficial community tuning patch and configuration set
+for KVMem. It is not affiliated with, sponsored by, or endorsed by the KVMem or
+PolyStrata projects.
+
+Upstream KVMem code and documentation are licensed under the Apache License,
+Version 2.0 (see LICENSE and licenses/KVMem-README.md):
+  https://github.com/kvmem/kvmem
+  Release v0.20.poly2: https://github.com/kvmem/kvmem/releases/tag/v0.20.poly2
+
+PolyStrata is licensed under the MIT License (see licenses/PolyStrata-LICENSE.txt):
+  Copyright (c) 2026 Niko1221 and the Strata contributors
+  Copyright (c) 2026 VecSzn and the PolyStrata contributors
+
+Modifications made to KVMem files on 2026-12-17 are listed in MODIFICATIONS.md
+and in kvmem-patch/diffs/. The modified files retain their upstream license and
+carry prominent change notices at the top of the files.
+
+The tuning templates, scripts, reports, and other original material in this
+repository are released under the Apache License, Version 2.0, to align with
+KVMem. Third-party backends, runtime binaries, and model weights are not
+redistributed here and remain under their own respective licenses.

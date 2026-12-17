@@ -1,0 +1,152 @@
+- document:
+  - banner:
+    - text: KVMem
+    - navigation "主导航":
+      - button "启动配置"
+      - button "聊天"
+      - button "监控" [pressed]
+      - button "后台日志"
+      - button "关于"
+    - status: 服务已连接
+    - group:
+      - combobox "布局密度":
+        - option "布局：舒适" [selected]
+        - option "布局：紧凑"
+      - combobox "颜色主题":
+        - option "极夜" [selected]
+        - option "蓝图"
+        - option "跟随系统"
+      - combobox "语言":
+        - option "中文" [selected]
+        - option "English"
+  - main:
+    - heading "模型状态" [level=1]
+    - text: 空闲 kvmem-polystrata-qwen4 · PolyStrata 单卡推理 活动 0 · 排队 0 所选请求推测 · 接受 2 / 提议 3 查看请求
+    - combobox "查看请求":
+      - option "自动跟随最新请求" [selected]
+      - option "#ad12badfba7b · 正常结束"
+      - option "#d5cc84b9504d · 正常结束"
+      - option "#32ee70d11776 · 正常结束"
+      - option "#8920af42b3c4 · 正常结束"
+    - region "本次运行配置":
+      - term: 上下文
+      - definition: 262,144
+      - term: 历史 KV
+      - definition: 24,576
+      - term: 预留
+      - definition: 3,072
+      - term: KV
+      - definition: q8_0
+      - term: Prefill
+      - definition: 1,024
+      - term: 推测
+      - definition: MTP
+      - term: 并发
+      - definition: "1"
+      - term: 输出
+      - definition: 8,192
+      - button "详情 ▾"
+    - text: "上次请求 #ad12badfba7b · 正常结束 已生成 5 tokens · 输出预算 32"
+    - meter "输出 token 预算使用，非完成百分比"
+    - region "所选请求统计":
+      - heading "所选请求统计" [level=2]
+      - article:
+        - button "生成速度说明": i
+        - text: 本轮平均 53.2tok/s
+        - img "等待更多真实采样"
+      - article:
+        - button "预填充说明": i
+        - text: 预填充速度 31tok/s KVMem 耗时 0.04s 预填充 0.93s · KVMem 0.04s · 首 token 0.98s
+      - article:
+        - button "上下文说明": i
+        - text: 逻辑上下文
+        - img "逻辑上下文 34 / 262,144 tokens，非 GPU 驻留 KV · 占比 0.0%": 0.0%
+        - text: 34 / 262,144
+      - article:
+        - button "输入复用说明": i
+        - text: 输入 token 复用 0% 0 / 29 tokens
+    - region "推理显卡":
+      - heading "推理显卡" [level=2]
+      - button "显卡指标说明": i
+      - text: 1 张设备参与当前服务
+      - article:
+        - heading "RTX 4060 Laptop GPU" [level=3]
+        - text: UUID · 855bad00 本服务 GPU 负载
+        - img "GPU 负载 0% · 占比 0.0%": 0% 0 — 100%
+        - img "最近 5 次真实采样，当前 0.0"
+        - text: 整卡显存
+        - img "整卡显存 6.0 / 8.0 GiB · 占比 75.0%": 6.0GiB 共 8.0 GiB
+        - text: 已用 75%
+        - term: 温度
+        - definition: 60 °C
+        - term: 功耗
+        - definition: 20.2 W
+        - term: PCIe
+        - definition: Gen4 ×8
+        - term: 向 GPU
+        - definition: 0.0 MiB/s
+      - button "查看全部硬件 →"
+    - region "CPU 使用率":
+      - heading "CPU 使用率" [level=2]
+      - paragraph: 整机读数，包含其他程序
+      - text: 7%
+    - heading "最近请求" [level=2]
+    - button "请求记录说明": i
+    - button "显示全部"
+    - table "最近请求":
+      - rowgroup:
+        - row "时间 状态 输入 输出 预填充 tok/s KV耗时 平均生成 tok/s 耗时":
+          - columnheader "时间"
+          - columnheader "状态"
+          - columnheader "输入"
+          - columnheader "输出"
+          - columnheader "预填充 tok/s"
+          - columnheader "KV耗时"
+          - columnheader "平均生成 tok/s"
+          - columnheader "耗时"
+      - rowgroup:
+        - row "22:49:17 正常结束 29 5 31 0.04s 53.2 1.1s":
+          - cell "22:49:17":
+            - button "22:49:17"
+          - cell "正常结束"
+          - cell "29"
+          - cell "5"
+          - cell "31"
+          - cell "0.04s"
+          - cell "53.2"
+          - cell "1.1s"
+        - row "22:48:59 正常结束 3,603 155 44 0.03s 44.5 3.9s":
+          - cell "22:48:59":
+            - button "22:48:59"
+          - cell "正常结束"
+          - cell "3,603"
+          - cell "155"
+          - cell "44"
+          - cell "0.03s"
+          - cell "44.5"
+          - cell "3.9s"
+        - row "22:48:38 正常结束 3,489 99 50 0.03s 34.0 3.2s":
+          - cell "22:48:38":
+            - button "22:48:38"
+          - cell "正常结束"
+          - cell "3,489"
+          - cell "99"
+          - cell "50"
+          - cell "0.03s"
+          - cell "34.0"
+          - cell "3.2s"
+        - row "22:48:07 正常结束 3,437 38 198 0.21s 27.2 19.1s":
+          - cell "22:48:07":
+            - button "22:48:07"
+          - cell "正常结束"
+          - cell "3,437"
+          - cell "38"
+          - cell "198"
+          - cell "0.21s"
+          - cell "27.2"
+          - cell "19.1s"
+    - heading "系统与缓存" [level=2]
+    - button "系统与缓存说明": i
+    - text: 系统内存 15.1 / 15.7 GiB 可用 RAM 0.60 GiB 系统磁盘读取 6.6 MiB/s 系统磁盘写入 1.5 MiB/s RAM 历史缓存 0.3 / 6.0 GiB SSD 历史缓存 0.0 / 0.0 GiB
+    - group: 缓存详情
+    - text: 更新于 22:49:29 · 每秒刷新 KVMem

@@ -1,0 +1,618 @@
+{
+ "tag": "b5_speed_h6144_pledirect",
+ "time": "2026-12-17 04:10:21",
+ "note": "",
+ "runs_per_probe": 3,
+ "warmups": 2,
+ "max_tokens": 200,
+ "probes": {
+  "short": {
+   "rows": [
+    {
+     "i": 0,
+     "wall_s": 2.95,
+     "ttft_s": 0.541,
+     "prompt_tokens": 55,
+     "output_tokens": 150,
+     "finish": "stop",
+     "gpu_peak_mib": 7303,
+     "ram_peak_mib": 14858,
+     "ram_min_free_mib": 1257,
+     "prompt_per_second": 118.2,
+     "predicted_per_second": 62.3,
+     "decode_ms": 2408.4,
+     "prompt_ms": 465.2,
+     "draft_n": 110,
+     "draft_n_acc": 65,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 14529,
+     "disk_read_mb": 40.1,
+     "disk_write_mb": 0.2,
+     "gpu_mem_used_mib": 7535,
+     "gpu_util": 76,
+     "text_sha": "932d7bbacf",
+     "text_len": 261
+    },
+    {
+     "i": 1,
+     "wall_s": 2.491,
+     "ttft_s": 0.38,
+     "prompt_tokens": 55,
+     "output_tokens": 144,
+     "finish": "stop",
+     "gpu_peak_mib": 7303,
+     "ram_peak_mib": 14736,
+     "ram_min_free_mib": 1378,
+     "prompt_per_second": 149.0,
+     "predicted_per_second": 68.2,
+     "decode_ms": 2110.7,
+     "prompt_ms": 369.2,
+     "draft_n": 98,
+     "draft_n_acc": 58,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 14751,
+     "disk_read_mb": 23.8,
+     "disk_write_mb": 0.1,
+     "gpu_mem_used_mib": 7535,
+     "gpu_util": 69,
+     "text_sha": "3692c75d1c",
+     "text_len": 249
+    },
+    {
+     "i": 2,
+     "wall_s": 2.245,
+     "ttft_s": 0.349,
+     "prompt_tokens": 55,
+     "output_tokens": 123,
+     "finish": "stop",
+     "gpu_peak_mib": 7303,
+     "ram_peak_mib": 14757,
+     "ram_min_free_mib": 1357,
+     "prompt_per_second": 165.6,
+     "predicted_per_second": 64.9,
+     "decode_ms": 1896.1,
+     "prompt_ms": 332.2,
+     "draft_n": 121,
+     "draft_n_acc": 57,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 14751,
+     "disk_read_mb": 22.1,
+     "disk_write_mb": 0.2,
+     "gpu_mem_used_mib": 7535,
+     "gpu_util": 86,
+     "text_sha": "ec065567ae",
+     "text_len": 215
+    }
+   ],
+   "summary": {
+    "prompt_tokens": 55,
+    "decode_tok_s_med": 64.9,
+    "decode_tok_s": [
+     62.3,
+     68.2,
+     64.9
+    ],
+    "prefill_tok_s_med": 149.0,
+    "prefill_tok_s": [
+     118.2,
+     149.0,
+     165.6
+    ],
+    "ttft_s_med": 0.4,
+    "ttft_s": [
+     0.541,
+     0.38,
+     0.349
+    ],
+    "gpu_peak_mib_max": 7303,
+    "gpu_peak_mib": [
+     7303,
+     7303,
+     7303
+    ],
+    "ram_peak_mib_max": 14858,
+    "ram_min_free_mib_min": 1257,
+    "hit_rate_med": 0.8,
+    "draft_accept_rate_med": 0.6,
+    "out_tokens": [
+     150,
+     144,
+     123
+    ],
+    "text_sha": [
+     "932d7bbacf",
+     "3692c75d1c",
+     "ec065567ae"
+    ]
+   },
+   "sample_text": "冬天更容易产生静电，主要有以下三个原因：\n\n1. **空气干燥，湿度降低**：冬季空气中的水分含量显著减少，干燥的空气导电性差，电荷难以通过水汽释放到空气中，因此更容易在物体表面积累。\n\n2. **衣物材质易起电**：冬天常穿羊毛、化纤等材质的衣物，这些材料在摩擦时容易产生并积累电荷，且绝缘性好，电荷不易导走。\n\n3. **接触摩擦增多**：冬季人们穿着厚重的多层衣物，脱穿衣服时频繁摩擦，加上皮肤干燥，更容易产生和积累静电荷。",
+   "sample_reasoning": "",
+   "prompt_chars": 52
+  },
+  "code": {
+   "rows": [
+    {
+     "i": 0,
+     "wall_s": 6.021,
+     "ttft_s": 3.47,
+     "prompt_tokens": 3033,
+     "output_tokens": 200,
+     "finish": "length",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15584,
+     "ram_min_free_mib": 531,
+     "prompt_per_second": 889.0,
+     "predicted_per_second": 78.5,
+     "decode_ms": 2549.2,
+     "prompt_ms": 3411.8,
+     "draft_n": 152,
+     "draft_n_acc": 111,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15206,
+     "disk_read_mb": 5.3,
+     "disk_write_mb": 0.1,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 63,
+     "text_sha": "bdc6e7b363",
+     "text_len": 355
+    },
+    {
+     "i": 1,
+     "wall_s": 5.761,
+     "ttft_s": 3.377,
+     "prompt_tokens": 3033,
+     "output_tokens": 200,
+     "finish": "length",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15594,
+     "ram_min_free_mib": 520,
+     "prompt_per_second": 903.9,
+     "predicted_per_second": 83.9,
+     "decode_ms": 2382.8,
+     "prompt_ms": 3355.3,
+     "draft_n": 156,
+     "draft_n_acc": 114,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15512,
+     "disk_read_mb": 13.0,
+     "disk_write_mb": 0.1,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 91,
+     "text_sha": "5878757040",
+     "text_len": 357
+    },
+    {
+     "i": 2,
+     "wall_s": 5.859,
+     "ttft_s": 3.382,
+     "prompt_tokens": 3033,
+     "output_tokens": 200,
+     "finish": "length",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15598,
+     "ram_min_free_mib": 516,
+     "prompt_per_second": 905.2,
+     "predicted_per_second": 80.8,
+     "decode_ms": 2475.6,
+     "prompt_ms": 3350.8,
+     "draft_n": 151,
+     "draft_n_acc": 114,
+     "hit_rate": 0.753,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15502,
+     "disk_read_mb": 7.1,
+     "disk_write_mb": 0.1,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 76,
+     "text_sha": "f8d160bf68",
+     "text_len": 363
+    }
+   ],
+   "summary": {
+    "prompt_tokens": 3033,
+    "decode_tok_s_med": 80.8,
+    "decode_tok_s": [
+     78.5,
+     83.9,
+     80.8
+    ],
+    "prefill_tok_s_med": 903.9,
+    "prefill_tok_s": [
+     889.0,
+     903.9,
+     905.2
+    ],
+    "ttft_s_med": 3.4,
+    "ttft_s": [
+     3.47,
+     3.377,
+     3.382
+    ],
+    "gpu_peak_mib_max": 7255,
+    "gpu_peak_mib": [
+     7255,
+     7255,
+     7255
+    ],
+    "ram_peak_mib_max": 15598,
+    "ram_min_free_mib_min": 516,
+    "hit_rate_med": 0.8,
+    "draft_accept_rate_med": 0.7,
+    "out_tokens": [
+     200,
+     200,
+     200
+    ],
+    "text_sha": [
+     "bdc6e7b363",
+     "5878757040",
+     "f8d160bf68"
+    ]
+   },
+   "sample_text": "## 总体功能\n\n从已有 ComfyUI 工作流 JSON 中克隆节点模板，重新组装为「长视频分期链」工作流，供外部程序逐段注入参数、串联生成多段短视频。\n\n## 关键执行顺序\n\n1. **加载源 JSON** → 按节点 ID 建立索引 `by_id`\n2. **深拷贝模板节点**（UNET、LoRA、CLIP、VAE、采样器等）\n3. **定义辅助函数** `mk()`（创建节点）、`connect()`（连线）\n4. **逐节点实例化**：模型加载 → 图像输入 → 分辨率/时长计算 → 参考生成 → 采样 → 解码 → 输出视频\n5. **组装 links 列表**，最终写出 UI 版和 API 版 JSON\n\n## 脆弱点\n\n**硬编码绝对路径**（`SRC`、`OUT_UI` 等均为 Windows 绝对",
+   "sample_reasoning": "",
+   "prompt_chars": 6607
+  },
+  "long": {
+   "rows": [
+    {
+     "i": 0,
+     "wall_s": 6.653,
+     "ttft_s": 5.455,
+     "prompt_tokens": 7287,
+     "output_tokens": 69,
+     "finish": "stop",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15600,
+     "ram_min_free_mib": 515,
+     "prompt_per_second": 1350.8,
+     "predicted_per_second": 57.7,
+     "decode_ms": 1196.8,
+     "prompt_ms": 5394.4,
+     "draft_n": 43,
+     "draft_n_acc": 27,
+     "hit_rate": 0.949,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15596,
+     "disk_read_mb": 18.6,
+     "disk_write_mb": 0.6,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 71,
+     "text_sha": "6a8482e780",
+     "text_len": 115
+    },
+    {
+     "i": 1,
+     "wall_s": 6.614,
+     "ttft_s": 5.393,
+     "prompt_tokens": 7287,
+     "output_tokens": 69,
+     "finish": "stop",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15611,
+     "ram_min_free_mib": 503,
+     "prompt_per_second": 1359.0,
+     "predicted_per_second": 56.6,
+     "decode_ms": 1218.3,
+     "prompt_ms": 5361.9,
+     "draft_n": 50,
+     "draft_n_acc": 35,
+     "hit_rate": 0.945,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15130,
+     "disk_read_mb": 22.4,
+     "disk_write_mb": 1.0,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 80,
+     "text_sha": "93cf68bbd0",
+     "text_len": 114
+    },
+    {
+     "i": 2,
+     "wall_s": 7.041,
+     "ttft_s": 5.325,
+     "prompt_tokens": 7287,
+     "output_tokens": 106,
+     "finish": "stop",
+     "gpu_peak_mib": 7255,
+     "ram_peak_mib": 15611,
+     "ram_min_free_mib": 504,
+     "prompt_per_second": 1373.2,
+     "predicted_per_second": 61.9,
+     "decode_ms": 1713.6,
+     "prompt_ms": 5306.6,
+     "draft_n": 71,
+     "draft_n_acc": 52,
+     "hit_rate": 0.942,
+     "pcie_share": 0.0,
+     "ram_used_mb": 15062,
+     "disk_read_mb": 24.2,
+     "disk_write_mb": 0.8,
+     "gpu_mem_used_mib": 7487,
+     "gpu_util": 67,
+     "text_sha": "ab2886960e",
+     "text_len": 164
+    }
+   ],
+   "summary": {
+    "prompt_tokens": 7287,
+    "decode_tok_s_med": 57.7,
+    "decode_tok_s": [
+     57.7,
+     56.6,
+     61.9
+    ],
+    "prefill_tok_s_med": 1359.0,
+    "prefill_tok_s": [
+     1350.8,
+     1359.0,
+     1373.2
+    ],
+    "ttft_s_med": 5.4,
+    "ttft_s": [
+     5.455,
+     5.393,
+     5.325
+    ],
+    "gpu_peak_mib_max": 7255,
+    "gpu_peak_mib": [
+     7255,
+     7255,
+     7255
+    ],
+    "ram_peak_mib_max": 15611,
+    "ram_min_free_mib_min": 503,
+    "hit_rate_med": 0.9,
+    "draft_accept_rate_med": 0.7,
+    "out_tokens": [
+     69,
+     69,
+     106
+    ],
+    "text_sha": [
+     "6a8482e780",
+     "93cf68bbd0",
+     "ab2886960e"
+    ]
+   },
+   "sample_text": "以下是该材料主旨的三点概括：\n\n1. 本文档为计算机408考研真题详解，逐题提供答案与完整推导过程，涵盖数据结构、组成原理等核心科目。\n2. 内容涉及算法分析、树与二叉树、哈夫曼编码、排序、散列表、KMP等数据结构与算法重点考点。\n3. 同时覆盖冯·诺依曼结构、流水线、存储系统、I/O方式、线程等计算机组成与操作系统核心知识。",
+   "sample_reasoning": "",
+   "prompt_chars": 11045
+  }
+ },
+ "summary": {
+  "short": {
+   "prompt_tokens": 55,
+   "decode_tok_s_med": 64.9,
+   "decode_tok_s": [
+    62.3,
+    68.2,
+    64.9
+   ],
+   "prefill_tok_s_med": 149.0,
+   "prefill_tok_s": [
+    118.2,
+    149.0,
+    165.6
+   ],
+   "ttft_s_med": 0.4,
+   "ttft_s": [
+    0.541,
+    0.38,
+    0.349
+   ],
+   "gpu_peak_mib_max": 7303,
+   "gpu_peak_mib": [
+    7303,
+    7303,
+    7303
+   ],
+   "ram_peak_mib_max": 14858,
+   "ram_min_free_mib_min": 1257,
+   "hit_rate_med": 0.8,
+   "draft_accept_rate_med": 0.6,
+   "out_tokens": [
+    150,
+    144,
+    123
+   ],
+   "text_sha": [
+    "932d7bbacf",
+    "3692c75d1c",
+    "ec065567ae"
+   ]
+  },
+  "code": {
+   "prompt_tokens": 3033,
+   "decode_tok_s_med": 80.8,
+   "decode_tok_s": [
+    78.5,
+    83.9,
+    80.8
+   ],
+   "prefill_tok_s_med": 903.9,
+   "prefill_tok_s": [
+    889.0,
+    903.9,
+    905.2
+   ],
+   "ttft_s_med": 3.4,
+   "ttft_s": [
+    3.47,
+    3.377,
+    3.382
+   ],
+   "gpu_peak_mib_max": 7255,
+   "gpu_peak_mib": [
+    7255,
+    7255,
+    7255
+   ],
+   "ram_peak_mib_max": 15598,
+   "ram_min_free_mib_min": 516,
+   "hit_rate_med": 0.8,
+   "draft_accept_rate_med": 0.7,
+   "out_tokens": [
+    200,
+    200,
+    200
+   ],
+   "text_sha": [
+    "bdc6e7b363",
+    "5878757040",
+    "f8d160bf68"
+   ]
+  },
+  "long": {
+   "prompt_tokens": 7287,
+   "decode_tok_s_med": 57.7,
+   "decode_tok_s": [
+    57.7,
+    56.6,
+    61.9
+   ],
+   "prefill_tok_s_med": 1359.0,
+   "prefill_tok_s": [
+    1350.8,
+    1359.0,
+    1373.2
+   ],
+   "ttft_s_med": 5.4,
+   "ttft_s": [
+    5.455,
+    5.393,
+    5.325
+   ],
+   "gpu_peak_mib_max": 7255,
+   "gpu_peak_mib": [
+    7255,
+    7255,
+    7255
+   ],
+   "ram_peak_mib_max": 15611,
+   "ram_min_free_mib_min": 503,
+   "hit_rate_med": 0.9,
+   "draft_accept_rate_med": 0.7,
+   "out_tokens": [
+    69,
+    69,
+    106
+   ],
+   "text_sha": [
+    "6a8482e780",
+    "93cf68bbd0",
+    "ab2886960e"
+   ]
+  }
+ },
+ "config": {
+  "Backend": "polystrata",
+  "Model": "D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf",
+  "Mmproj": "D:/AI/qwen_model/mmproj-BF16.gguf",
+  "Gpu": "GPU-7f85d5cb-8739-d436-970c-3739855bad00",
+  "Port": 18200,
+  "ListenHost": "127.0.0.1",
+  "Context": 262144,
+  "Budget": 16384,
+  "Reserve": 2048,
+  "HostMiB": 6144,
+  "Prefill": 1024,
+  "MaxTokens": 8192,
+  "KvType": "q8_0",
+  "BlockTokens": 32,
+  "VramReserveMiB": 256,
+  "SpeculativeMode": "mtp",
+  "DraftTokens": 3,
+  "DraftPolicy": "adaptive",
+  "Concurrency": 1,
+  "RetainedSessions": 1,
+  "ThinkingMode": "off",
+  "PreserveThinking": true,
+  "QueryScorer": "page-softmax",
+  "ScoreAggregation": "mean",
+  "GraphAlpha": 0.2,
+  "Lrfu": false,
+  "QueryMaxTokens": 512,
+  "QueryReplayMaxTokens": 2048,
+  "Vision": true,
+  "VisionResidency": "cpu",
+  "VisionTokens": 1024,
+  "CpuVisionIdleSeconds": 300,
+  "WorkerArgs": [
+   "--elastic-experts-headroom",
+   "--elastic-headroom-mib",
+   "128",
+   "--elastic-physical-reserve-mib",
+   "512",
+   "--expert-swaps",
+   "128",
+   "--threads",
+   "16",
+   "--ple-direct"
+  ]
+ },
+ "engine_facts": {
+  "model": "kvmem-polystrata-qwen4",
+  "max_context": 262144,
+  "images": true,
+  "gen": 1,
+  "version": "0.1.66",
+  "context": 262144,
+  "expert_slots": 3450,
+  "expert_cache_mib": 3967,
+  "pool_workers": 16,
+  "conversation_cache_mib": 0,
+  "conversation_cache_slots": 0,
+  "conversation_cache_min_free_mib": 2560,
+  "reserve_mib": 256,
+  "vram_free_mib": 136,
+  "vram_elastic": 1,
+  "batch_slots": 0,
+  "slot_cache": 1,
+  "co_read": 0,
+  "sessions": 1,
+  "vision_shm": 1,
+  "bin_tok": 1,
+  "logit_bias": 1,
+  "pinned_tokens": 0,
+  "pinned_slots": 0,
+  "shared_prefix_mib": 0,
+  "prefix_at": 0,
+  "engine": "0.1.66",
+  "backend": "polystrata",
+  "kvmem": 1,
+  "kvmem_budget": 16384,
+  "kvmem_reserve": 2048,
+  "kvmem_host_mib": 6144,
+  "kvmem_block_tokens": 32,
+  "kvmem_sink_tokens": 1024,
+  "kvmem_recent_tokens": 1024,
+  "kvmem_sink_source": "auto",
+  "kvmem_recent_source": "auto",
+  "kv_type": "q8_0",
+  "history_reuse": 1,
+  "history_scope": "current",
+  "kvmem_sessions": 1,
+  "mtp": 1,
+  "mtp_drafts": 3,
+  "dmtp": 0,
+  "vision": 1,
+  "ssd": 0,
+  "kvmem_disk_mib": 0,
+  "query_scorer": "page-softmax",
+  "graph_alpha": "0.2",
+  "query_max_tokens": 512,
+  "query_replay_max_tokens": 2048,
+  "sample_thinking": 1,
+  "batch_mtp": 0,
+  "storage_scope": "process",
+  "gpu_scope": "single",
+  "drafting": "off",
+  "drafting_note": ""
+ }
+}

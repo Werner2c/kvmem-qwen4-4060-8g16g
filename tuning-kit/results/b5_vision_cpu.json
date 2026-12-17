@@ -1,0 +1,87 @@
+{
+ "tag": "b5_vision_cpu",
+ "time": "2026-12-17 04:52:37",
+ "before": {
+  "expert_slots": 3450,
+  "expert_cache_mib": 3967,
+  "vram_free_mib": 136,
+  "gpu_mem_used_mib": 6785
+ },
+ "after_image": {
+  "expert_slots": 3450,
+  "expert_cache_mib": 3967,
+  "vram_free_mib": 136,
+  "gpu_mem_used_mib": 6167
+ },
+ "image": {
+  "wall_s": 7.215,
+  "ttft_s": 6.945,
+  "prompt_tokens": 350,
+  "output_tokens": 12,
+  "finish": "stop",
+  "gpu_peak_mib": 6571,
+  "ram_peak_mib": 15779,
+  "text": "圆形：红色\n正方形：蓝色\n三角形：绿色",
+  "checks": {
+   "red_circle": true,
+   "blue_square": true,
+   "green_triangle": true
+  },
+  "all_checks": true
+ },
+ "text_after_image": {
+  "label": "after_image",
+  "decode_tok_s": 42.8,
+  "prefill_tok_s": 58.7,
+  "ttft_s": 1.09,
+  "wall_s": 3.897,
+  "out": 120,
+  "text": "固态硬盘适合做本地大模型专家权重存储，原因如下：\n\n1. **高读取速度**：SSD顺序读取可达数GB/s，能快速加载专家权重，减少推理延迟。\n2. **低随机访问延迟**：MoE模型按需激活专家，SSD随机读取远优于机械硬盘，适合动态加载不同专家。\n3. **高IOPS**：支持高并发读取，满足多专家并行调度需求。\n4. **无机械部件**：抗震、稳定，适合长时间运行。\n5. **容量与成本平衡"
+ },
+ "config": {
+  "Backend": "polystrata",
+  "Model": "D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf",
+  "Mmproj": "D:/AI/qwen_model/mmproj-BF16.gguf",
+  "Gpu": "GPU-7f85d5cb-8739-d436-970c-3739855bad00",
+  "Port": 18200,
+  "ListenHost": "127.0.0.1",
+  "Context": 262144,
+  "Budget": 16384,
+  "Reserve": 2048,
+  "HostMiB": 6144,
+  "Prefill": 1024,
+  "MaxTokens": 8192,
+  "KvType": "q8_0",
+  "BlockTokens": 32,
+  "VramReserveMiB": 256,
+  "SpeculativeMode": "mtp",
+  "DraftTokens": 3,
+  "DraftPolicy": "adaptive",
+  "Concurrency": 1,
+  "RetainedSessions": 1,
+  "ThinkingMode": "off",
+  "PreserveThinking": true,
+  "QueryScorer": "page-softmax",
+  "ScoreAggregation": "mean",
+  "GraphAlpha": 0.2,
+  "Lrfu": false,
+  "QueryMaxTokens": 512,
+  "QueryReplayMaxTokens": 2048,
+  "Vision": true,
+  "VisionResidency": "cpu",
+  "VisionTokens": 1024,
+  "CpuVisionIdleSeconds": 300,
+  "WorkerArgs": [
+   "--elastic-experts-headroom",
+   "--elastic-headroom-mib",
+   "128",
+   "--elastic-physical-reserve-mib",
+   "512",
+   "--expert-swaps",
+   "128",
+   "--threads",
+   "16",
+   "--ple-direct"
+  ]
+ }
+}

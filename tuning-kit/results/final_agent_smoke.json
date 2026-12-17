@@ -1,0 +1,209 @@
+{
+ "tag": "final_agent_smoke",
+ "time": "2026-12-17 05:27:09",
+ "note": "",
+ "runs_per_probe": 1,
+ "warmups": 1,
+ "max_tokens": 160,
+ "probes": {
+  "short": {
+   "rows": [
+    {
+     "i": 0,
+     "wall_s": 4.523,
+     "ttft_s": 1.298,
+     "prompt_tokens": 55,
+     "output_tokens": 131,
+     "finish": "stop",
+     "gpu_peak_mib": 7279,
+     "ram_peak_mib": 14948,
+     "ram_min_free_mib": 1167,
+     "prompt_per_second": 51.5,
+     "predicted_per_second": 40.6,
+     "decode_ms": 3224.9,
+     "prompt_ms": 1067.2,
+     "draft_n": 85,
+     "draft_n_acc": 51,
+     "hit_rate": 0.767,
+     "pcie_share": 0.0,
+     "ram_used_mb": 14805,
+     "disk_read_mb": 413.2,
+     "disk_write_mb": 0.2,
+     "gpu_mem_used_mib": 7511,
+     "gpu_util": 70,
+     "text_sha": "abe2ac1174",
+     "text_len": 229
+    }
+   ],
+   "summary": {
+    "prompt_tokens": 55,
+    "decode_tok_s_med": 40.6,
+    "decode_tok_s": [
+     40.6
+    ],
+    "prefill_tok_s_med": 51.5,
+    "prefill_tok_s": [
+     51.5
+    ],
+    "ttft_s_med": 1.3,
+    "ttft_s": [
+     1.298
+    ],
+    "gpu_peak_mib_max": 7279,
+    "gpu_peak_mib": [
+     7279
+    ],
+    "ram_peak_mib_max": 14948,
+    "ram_min_free_mib_min": 1167,
+    "hit_rate_med": 0.8,
+    "draft_accept_rate_med": 0.6,
+    "out_tokens": [
+     131
+    ],
+    "text_sha": [
+     "abe2ac1174"
+    ]
+   },
+   "sample_text": "冬天更容易产生静电，主要有以下三个原因：\n\n1. **空气干燥，湿度降低**：冬季空气含水量大幅减少，干燥的空气中电荷不易通过水分子导走，容易在物体表面积累，从而产生静电现象。\n\n2. **衣物摩擦增多**：冬天穿着厚重的毛衣、羽绒服等衣物，层间摩擦频繁，尤其是化纤材质更容易通过摩擦起电，使人体带上静电。\n\n3. **皮肤干燥，电阻增大**：低温使皮肤水分流失、变得干燥，人体电阻随之升高，电荷难以通过皮肤及时释放到大地，因此更容易积聚并产生放电的刺痛感。",
+   "sample_reasoning": "",
+   "prompt_chars": 52
+  }
+ },
+ "summary": {
+  "short": {
+   "prompt_tokens": 55,
+   "decode_tok_s_med": 40.6,
+   "decode_tok_s": [
+    40.6
+   ],
+   "prefill_tok_s_med": 51.5,
+   "prefill_tok_s": [
+    51.5
+   ],
+   "ttft_s_med": 1.3,
+   "ttft_s": [
+    1.298
+   ],
+   "gpu_peak_mib_max": 7279,
+   "gpu_peak_mib": [
+    7279
+   ],
+   "ram_peak_mib_max": 14948,
+   "ram_min_free_mib_min": 1167,
+   "hit_rate_med": 0.8,
+   "draft_accept_rate_med": 0.6,
+   "out_tokens": [
+    131
+   ],
+   "text_sha": [
+    "abe2ac1174"
+   ]
+  }
+ },
+ "config": {
+  "Backend": "polystrata",
+  "Model": "D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf",
+  "Mmproj": "D:/AI/qwen_model/mmproj-BF16.gguf",
+  "Gpu": "GPU-7f85d5cb-8739-d436-970c-3739855bad00",
+  "Port": 18200,
+  "ListenHost": "127.0.0.1",
+  "Context": 262144,
+  "Budget": 24576,
+  "Reserve": 3072,
+  "HostMiB": 6144,
+  "Prefill": 1024,
+  "MaxTokens": 8192,
+  "KvType": "q8_0",
+  "BlockTokens": 32,
+  "VramReserveMiB": 256,
+  "Concurrency": 1,
+  "RetainedSessions": 3,
+  "CacheMinTokens": 2048,
+  "SpeculativeMode": "mtp",
+  "DraftTokens": 3,
+  "DraftPolicy": "adaptive",
+  "ThinkingMode": "off",
+  "PreserveThinking": true,
+  "QueryScorer": "page-softmax",
+  "ScoreAggregation": "mean",
+  "GraphAlpha": 0.2,
+  "Lrfu": false,
+  "QueryMaxTokens": 512,
+  "QueryReplayMaxTokens": 2048,
+  "Vision": true,
+  "VisionResidency": "cpu",
+  "VisionTokens": 1024,
+  "CpuVisionIdleSeconds": 300,
+  "WorkerArgs": [
+   "--elastic-experts-headroom",
+   "--elastic-headroom-mib",
+   "128",
+   "--elastic-physical-reserve-mib",
+   "512",
+   "--expert-swaps",
+   "128",
+   "--threads",
+   "16",
+   "--ple-direct"
+  ]
+ },
+ "engine_facts": {
+  "model": "kvmem-polystrata-qwen4",
+  "max_context": 262144,
+  "images": true,
+  "gen": 1,
+  "version": "0.1.66",
+  "context": 262144,
+  "expert_slots": 3352,
+  "expert_cache_mib": 3855,
+  "pool_workers": 16,
+  "conversation_cache_mib": 0,
+  "conversation_cache_slots": 0,
+  "conversation_cache_min_free_mib": 2560,
+  "reserve_mib": 256,
+  "vram_free_mib": 136,
+  "vram_elastic": 1,
+  "batch_slots": 0,
+  "slot_cache": 1,
+  "co_read": 0,
+  "sessions": 1,
+  "vision_shm": 1,
+  "bin_tok": 1,
+  "logit_bias": 1,
+  "pinned_tokens": 0,
+  "pinned_slots": 0,
+  "shared_prefix_mib": 0,
+  "prefix_at": 0,
+  "engine": "0.1.66",
+  "backend": "polystrata",
+  "kvmem": 1,
+  "kvmem_budget": 24576,
+  "kvmem_reserve": 3072,
+  "kvmem_host_mib": 6144,
+  "kvmem_block_tokens": 32,
+  "kvmem_sink_tokens": 1024,
+  "kvmem_recent_tokens": 1024,
+  "kvmem_sink_source": "auto",
+  "kvmem_recent_source": "auto",
+  "kv_type": "q8_0",
+  "history_reuse": 1,
+  "history_scope": "prefix_pool",
+  "kvmem_sessions": 3,
+  "mtp": 1,
+  "mtp_drafts": 3,
+  "dmtp": 0,
+  "vision": 1,
+  "ssd": 0,
+  "kvmem_disk_mib": 0,
+  "query_scorer": "page-softmax",
+  "graph_alpha": "0.2",
+  "query_max_tokens": 512,
+  "query_replay_max_tokens": 2048,
+  "sample_thinking": 1,
+  "batch_mtp": 0,
+  "storage_scope": "process",
+  "gpu_scope": "single",
+  "drafting": "off",
+  "drafting_note": ""
+ }
+}

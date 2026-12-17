@@ -1,0 +1,100 @@
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+KVMEM_SCORING scorer=page-softmax agg=mean lrfu=0 lambda=0.5 top_frac=0.90000000000000002 graph_alpha=0.20000000000000001 sample_thinking=1
+KVMEM_LIMITS query_max_tokens=512 query_replay_max_tokens=2048
+KVMEM_KEEP sink_tokens=1024 recent_tokens=1024 sink_source=auto recent_source=auto
+KVMEM_BLOCKS block_tokens=32
+[strata] thinking level: none (reasoning_effort in the config; a request, or the settings shared with other apps, can set its own)
+[strata] images: the image encoder starts with the first picture and stops after 120 s without one; it runs on the CPU, and its RAM is free in between ('"elastic": false' in the vision section keeps it running)
+ready: http://127.0.0.1:18200/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 262144 tokens, images on)
+       Monitor: http://127.0.0.1:18200/ in a browser; close this window to stop the model
+[strata] reading the prompt: 16 of 55 tokens, 1 s so far
+[strata] reading the prompt: 55 of 55 tokens, 2 s so far
+[strata] answering: 27 of max 200 tokens, 26.2 tok/s, 3 s
+[strata] answering: 49 of max 200 tokens, 23.7 tok/s, 4 s
+[strata] answering: 80 of max 200 tokens, 25.8 tok/s, 5 s
+[strata] answering: 123 of max 200 tokens, 30.0 tok/s, 6 s
+[strata] done: 133 tokens in 7 s (30.3 tok/s) (stop, cancel=False), expert cache 75.8% hit
+[strata] answering: 2 of max 200 tokens, 8.0 tok/s, 1 s
+[strata] answering: 41 of max 200 tokens, 39.2 tok/s, 2 s
+[strata] answering: 97 of max 200 tokens, 46.7 tok/s, 3 s
+[strata] done: 144 tokens in 4 s (48.6 tok/s) (stop, cancel=False), expert cache 95.3% hit
+[strata] answering: 20 of max 200 tokens, 40.4 tok/s, 1 s
+[strata] answering: 79 of max 200 tokens, 52.8 tok/s, 2 s
+[strata] done: 137 tokens in 3 s (56.0 tok/s) (stop, cancel=False), expert cache 94.3% hit
+[strata] answering: 27 of max 200 tokens, 45.7 tok/s, 1 s
+[strata] answering: 103 of max 200 tokens, 63.8 tok/s, 2 s
+[strata] done: 135 tokens in 3 s (60.4 tok/s) (stop, cancel=False), expert cache 94.3% hit
+[strata] answering: 41 of max 200 tokens, 65.3 tok/s, 1 s
+[strata] answering: 112 of max 200 tokens, 68.5 tok/s, 2 s
+[strata] done: 131 tokens in 2 s (67.6 tok/s) (stop, cancel=False), expert cache 94.2% hit
+[strata] reading the prompt: 122 of 3,033 tokens, 5 s so far
+[strata] reading the prompt: 919 of 3,033 tokens, 6 s so far
+[strata] reading the prompt: 1,594 of 3,033 tokens, 7 s so far
+[strata] reading the prompt: 2,084 of 3,033 tokens, 8 s so far
+[strata] reading the prompt: 3,026 of 3,033 tokens, 11 s so far
+[strata] answering: 22 of max 200 tokens, 21.4 tok/s, 12 s
+[strata] answering: 79 of max 200 tokens, 38.9 tok/s, 13 s
+[strata] answering: 147 of max 200 tokens, 48.0 tok/s, 14 s
+[strata] done: 200 tokens in 15 s (50.8 tok/s) (length, cancel=False), expert cache 66.3% hit
+[strata] reading the prompt: 674 of 3,033 tokens, 1 s so far
+[strata] reading the prompt: 1,532 of 3,033 tokens, 2 s so far
+[strata] reading the prompt: 2,391 of 3,033 tokens, 3 s so far
+[strata] reading the prompt: 3,026 of 3,033 tokens, 4 s so far
+[strata] answering: 41 of max 200 tokens, 39.9 tok/s, 6 s
+[strata] done: 200 tokens in 8 s (71.3 tok/s) (length, cancel=False), expert cache 68.9% hit
+[strata] reading the prompt: 1,103 of 3,033 tokens, 1 s so far
+[strata] reading the prompt: 2,084 of 3,033 tokens, 2 s so far
+[strata] reading the prompt: 3,026 of 3,033 tokens, 3 s so far
+[strata] answering: 56 of max 200 tokens, 56.0 tok/s, 5 s
+[strata] answering: 160 of max 200 tokens, 79.8 tok/s, 6 s
+[strata] done: 200 tokens in 6 s (82.8 tok/s) (length, cancel=False), expert cache 71.4% hit
+[strata] reading the prompt: 1,042 of 3,033 tokens, 1 s so far
+[strata] reading the prompt: 2,146 of 3,033 tokens, 2 s so far
+[strata] reading the prompt: 3,026 of 3,033 tokens, 3 s so far
+[strata] answering: 50 of max 200 tokens, 49.6 tok/s, 4 s
+[strata] answering: 146 of max 200 tokens, 72.5 tok/s, 5 s
+[strata] done: 200 tokens in 6 s (77.5 tok/s) (length, cancel=False), expert cache 70.4% hit
+[strata] reading the prompt: 1,103 of 3,033 tokens, 1 s so far
+[strata] reading the prompt: 2,146 of 3,033 tokens, 2 s so far
+[strata] reading the prompt: 3,026 of 3,033 tokens, 3 s so far
+[strata] answering: 60 of max 200 tokens, 59.1 tok/s, 4 s
+[strata] answering: 166 of max 200 tokens, 82.0 tok/s, 6 s
+[strata] done: 200 tokens in 6 s (82.2 tok/s) (length, cancel=False), expert cache 72.9% hit
+[strata] reading the prompt: 330 of 7,287 tokens, 10 s so far
+[strata] reading the prompt: 2,145 of 7,287 tokens, 11 s so far
+[strata] reading the prompt: 3,796 of 7,287 tokens, 12 s so far
+[strata] reading the prompt: 5,447 of 7,287 tokens, 13 s so far
+[strata] reading the prompt: 7,280 of 7,287 tokens, 16 s so far
+[strata] answering: 34 of max 200 tokens, 32.6 tok/s, 17 s
+[strata] answering: 107 of max 200 tokens, 51.5 tok/s, 18 s
+[strata] done: 109 tokens in 18 s (52.3 tok/s) (stop, cancel=False), expert cache 59.1% hit
+[strata] reading the prompt: 1,485 of 7,287 tokens, 1 s so far
+[strata] reading the prompt: 3,136 of 7,287 tokens, 2 s so far
+[strata] reading the prompt: 4,787 of 7,287 tokens, 3 s so far
+[strata] reading the prompt: 6,437 of 7,287 tokens, 4 s so far
+[strata] reading the prompt: 7,287 of 7,287 tokens, 6 s so far
+[strata] answering: 51 of max 200 tokens, 50.2 tok/s, 7 s
+[strata] done: 102 tokens in 7 s (62.4 tok/s) (stop, cancel=False), expert cache 65.3% hit
+[strata] reading the prompt: 1,485 of 7,287 tokens, 1 s so far
+[strata] reading the prompt: 3,136 of 7,287 tokens, 2 s so far
+[strata] reading the prompt: 4,787 of 7,287 tokens, 3 s so far
+[strata] reading the prompt: 6,437 of 7,287 tokens, 4 s so far
+[strata] reading the prompt: 7,287 of 7,287 tokens, 5 s so far
+[strata] answering: 48 of max 200 tokens, 46.8 tok/s, 6 s
+[strata] done: 94 tokens in 7 s (62.1 tok/s) (stop, cancel=False), expert cache 65.7% hit
+[strata] reading the prompt: 1,485 of 7,287 tokens, 1 s so far
+[strata] reading the prompt: 3,136 of 7,287 tokens, 2 s so far
+[strata] reading the prompt: 4,787 of 7,287 tokens, 3 s so far
+[strata] reading the prompt: 6,437 of 7,287 tokens, 4 s so far
+[strata] reading the prompt: 7,287 of 7,287 tokens, 5 s so far
+[strata] answering: 54 of max 200 tokens, 52.5 tok/s, 7 s
+[strata] done: 70 tokens in 7 s (53.5 tok/s) (stop, cancel=False), expert cache 59.1% hit
+[strata] reading the prompt: 1,485 of 7,287 tokens, 1 s so far
+[strata] reading the prompt: 3,136 of 7,287 tokens, 2 s so far
+[strata] reading the prompt: 4,787 of 7,287 tokens, 3 s so far
+[strata] reading the prompt: 6,437 of 7,287 tokens, 4 s so far
+[strata] reading the prompt: 7,287 of 7,287 tokens, 5 s so far
+[strata] answering: 53 of max 200 tokens, 52.4 tok/s, 6 s
+[strata] done: 67 tokens in 7 s (54.2 tok/s) (stop, cancel=False), expert cache 58.1% hit

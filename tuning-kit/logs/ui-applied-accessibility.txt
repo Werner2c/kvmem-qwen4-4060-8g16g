@@ -1,0 +1,125 @@
+- document:
+  - banner:
+    - text: KVMem
+    - navigation "主导航":
+      - button "启动配置" [pressed]
+      - button "聊天"
+      - button "监控"
+      - button "后台日志"
+      - button "关于"
+    - status: 推理未启动
+    - group:
+      - combobox "布局密度":
+        - option "布局：舒适" [selected]
+        - option "布局：紧凑"
+      - combobox "颜色主题":
+        - option "极夜" [selected]
+        - option "蓝图"
+        - option "跟随系统"
+      - combobox "语言":
+        - option "中文" [selected]
+        - option "English"
+  - main:
+    - heading "启动配置" [level=1]
+    - button "编辑已自动保存 · 下次启动生效" [disabled]
+    - button "检查配置"
+    - button "另存为模板"
+    - status: 模板已填入编辑区，尚未启动。可以撤销本次套用。
+    - form "启动配置":
+      - heading "模型与资源" [level=2]
+      - text: 推理引擎
+      - button "关于：推理引擎": i
+      - combobox "推理引擎":
+        - option "PolyStrata · MoE" [selected]
+      - text: 模型文件
+      - textbox "模型文件":
+        - /placeholder: 点击选择模型，也可粘贴文件路径
+        - text: D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf
+      - button "选择模型…"
+      - text: .gguf · 本机文件
+      - button "查找模型…"
+      - region "模型体检":
+        - status: 静态检查通过
+        - button "重新检查"
+        - paragraph: GGUF · qwen4exp · 2 个文件 · 25.20 GiB
+        - paragraph: 仅检查文件与资源；worker 加载、显存用量与推理结果尚未验证。
+        - text: 文本 · 已包含 图像 · 已包含 MTP · 已包含 DMTP · 未检测到 分词器 · 已包含 聊天模板 · 已包含
+        - group: 查看检查详情
+      - text: 推理显卡
+      - button "关于：推理显卡": i
+      - group "推理显卡":
+        - checkbox "RTX 4060 Laptop GPU UUID · 855bad00" [checked]
+        - strong: RTX 4060 Laptop GPU
+        - text: UUID · 855bad00
+      - text: KV 管理块大小 · tokens
+      - button "关于：KV 管理块大小 · tokens": i
+      - combobox "KV 管理块大小 · tokens":
+        - option "32" [selected]
+        - option "64"
+      - text: 最大上下文 · tokens
+      - spinbutton "最大上下文 · tokens": "262144"
+      - text: 默认最大输出 · tokens
+      - button "关于：默认最大输出 · tokens": i
+      - combobox "输出上限模式":
+        - option "不单设输出上限"
+        - option "指定上限" [selected]
+      - spinbutton "默认最大输出 · tokens": "8192"
+      - text: GPU 历史 KV 预算 · tokens
+      - button "关于：GPU 历史 KV 预算 · tokens": i
+      - spinbutton "GPU 历史 KV 预算 · tokens": "24576"
+      - text: 生成预留空间 · tokens
+      - button "关于：生成预留空间 · tokens": i
+      - spinbutton "生成预留空间 · tokens": "3072"
+      - tablist "共性参数分组":
+        - tab "缓存与历史" [selected]
+        - tab "硬件与加速"
+        - tab "多卡设置"
+        - tab "思考设置"
+        - tab "模板与图像"
+        - tab "服务与并发"
+        - tab "召回策略"
+        - tab "弹性专家"
+      - tabpanel "缓存与历史":
+        - text: RAM 历史缓存 · MiB
+        - button "关于：RAM 历史缓存 · MiB": i
+        - spinbutton "RAM 历史缓存 · MiB": "6144"
+        - text: KV 格式
+        - combobox "KV 格式":
+          - option "f16"
+          - option "q8_0" [selected]
+        - text: 启用 canonical SSD 缓存
+        - button "关于：启用 canonical SSD 缓存": i
+        - switch "启用 canonical SSD 缓存"
+        - text: SSD 存储目录
+        - button "关于：SSD 存储目录": i
+        - textbox "SSD 存储目录" [disabled]
+        - text: SSD 缓存预算 · MiB
+        - spinbutton "SSD 缓存预算 · MiB" [disabled]: "4096"
+      - group: 高级设置 PolyStrata
+    - complementary:
+      - heading "当前运行服务 关于：当前运行服务" [level=2]:
+        - text: 当前运行服务
+        - button "关于：当前运行服务": i
+      - paragraph: 未启动
+      - button "启动服务"
+      - button "停止服务" [disabled]
+      - heading "启动模板 关于：启动模板" [level=2]:
+        - text: 启动模板
+        - button "关于：启动模板": i
+      - button "内置模板" [pressed]
+      - button "我的模板"
+      - button "PolyStrata · 日常均衡（推荐） 本机调优默认 · 24K+3K · 2 空闲会话（共 3）· MTP3 · CPU 视觉 · 252K 3/3；适合 DSH/Agent 多轮" [pressed]
+      - button "PolyStrata · 长文档 256K 本机长文档档 · 32K+4K · P=2048 · 2 空闲会话 · 252K 3/3（TTFT 210.6s）；短/代码较慢"
+      - button "PolyStrata · 日常极速 本机日常最快 · 16K+2K · MTP3 · CPU 视觉 · 138K 3/3；252K 只 2/3，不要用于 256K"
+      - button "撤销套用"
+      - group: 启动日志
+      - heading "检查更新 关于：检查更新" [level=2]:
+        - text: 检查更新
+        - button "关于：检查更新": i
+      - paragraph: 当前版本：v0.20.poly2 · 通道：windows-x64-nvidia-polystrata
+      - checkbox "自动检查更新（每 24 小时最多 1 次）" [checked]
+      - text: 自动检查更新（每 24 小时最多 1 次）
+      - button "立即检查"
+      - status: 当前已是最新版本（v0.20.poly2）。 默认开启（每 24 小时最多自动检查 1 次；可随时关闭）。
+      - paragraph: 更新源：updates.kvmem.ai · 仅含版本、安装包类型与平台，无设备标识
+      - group: 查看最近一次请求

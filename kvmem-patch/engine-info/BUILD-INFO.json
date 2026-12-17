@@ -1,0 +1,170 @@
+﻿{
+    "offline_python_included":  true,
+    "source":  {
+                   "path":  "backends/polystrata",
+                   "upstream":  "v0.2.20-poly.13",
+                   "base_commit":  "7c055a76967ea96006c82a996472f66daf0cad96",
+                   "license_file":  "backends/polystrata/LICENSE",
+                   "local_changes":  "Rebased onto PolyStrata v0.2.20-poly.13 (7c055a76) with consolidated 7-patch KVMem stack for Qwen4-35B-A3B (qwen4exp, including native KVMem + DMTP cascade drafting up to window 8, QSA indexer pool \u0026 PLE state checkpointing), Qwen3.5 MoE, Gemma 4, and Inkling 2 Mini (FP16/FP8/Q8_0 KV, Tier-2 attend_batch, dSpark), unified symmetric auto keep bands, SoloHold/tool-refresh, WDDM headroom policy, --kvmem-plan-budget, explicit --kv nvfp4 refusal under KVMem, and KVMem Terminal frontend.",
+                   "patched_tree":  "79e316d350fb444a34e00cad89bb9e1f7e1fb9c0",
+                   "patches":  [
+                                   {
+                                       "id":  "kvmem-core",
+                                       "path":  "backends/patches/polystrata-poly13-kvmem-core.patch",
+                                       "sha256":  "f6229be8b205ced9fe502bb0c4bcbfc857b363ca77e2b9019d3df35b916093e8",
+                                       "requires":  [
+
+                                                    ],
+                                       "after_tree":  "efc68d24fc9967270ba08201408d4907687411e1",
+                                       "source":  "Core KVMem runtime (including QSA incomplete idx_pool tail clearing), CMake target integration, capture kernels, WDDM headroom budget policy, and GGUF special-token reader on PolyStrata v0.2.20-poly.13."
+                                   },
+                                   {
+                                       "id":  "engine-runtime",
+                                       "path":  "backends/patches/polystrata-poly13-engine-runtime.patch",
+                                       "sha256":  "12e841daf1291e15b41a419516ac9d9d983d38d99f594916150fdecc2710594b",
+                                       "requires":  [
+                                                        "kvmem-core"
+                                                    ],
+                                       "after_tree":  "eaa74c5932ccde4714181d3858ed2f6359ffb05a",
+                                       "source":  "Shared Engine lifecycle, KVMem draft/window/keep/read/reset boundaries (including target-MTP block drafter support for DMTP), bit-exact 8-row AVX2/VNNI IQ CPU experts for window 5..8, Windows WDDM shared-memory cap on pinned cold-expert mirrors, two_scratch_ lending, SoloHold/tool-refresh serve loop, --kvmem-plan-budget, --kvmem-capabilities, and --kv nvfp4 refusal under KVMem."
+                                   },
+                                   {
+                                       "id":  "qwen4-kvmem-dmtp",
+                                       "path":  "backends/patches/polystrata-poly13-qwen4-kvmem-dmtp.patch",
+                                       "sha256":  "4b439e44373251c5f83533266ada281c7c6b5c4a196bafeb9da74f755e6ef73a",
+                                       "requires":  [
+                                                        "engine-runtime"
+                                                    ],
+                                       "after_tree":  "4d81033ea00da9b75f41c23d654ad40a83ca9e8f",
+                                       "source":  "Qwen4-35B-A3B (qwen4exp) native KVMem planes, QSA indexer pool and PLE state checkpointing, plus KVMem + DMTP (--dmtp, window 2..8, compact-position cover, restore_extra_only DMTP reset)."
+                                   },
+                                   {
+                                       "id":  "qwen35-gemma4-kvmem",
+                                       "path":  "backends/patches/polystrata-poly13-qwen35-gemma4-kvmem.patch",
+                                       "sha256":  "6c9f4a5c451849fb71b39ea30469d2fbd08859d0f50d91741711df87520959fb",
+                                       "requires":  [
+                                                        "qwen4-kvmem-dmtp"
+                                                    ],
+                                       "after_tree":  "0663f391897c853481e74be73afa1329f800d588",
+                                       "source":  "Qwen3.5 MoE (qwen35moe) and Gemma 4 (gemma4) native KVMem integration."
+                                   },
+                                   {
+                                       "id":  "inkling2-kvmem",
+                                       "path":  "backends/patches/polystrata-poly13-inkling2-kvmem.patch",
+                                       "sha256":  "73839f7942419b4494c1b92cb3b0deb8c9d20f950cfa670e60c8df88f29c5f7e",
+                                       "requires":  [
+                                                        "qwen35-gemma4-kvmem"
+                                                    ],
+                                       "after_tree":  "8bc6a7242a48014b5cca2f7fca1d72b6b51a79d2",
+                                       "source":  "Inkling 2 Mini (inkling2_loop / inkling2) FP16/FP8/Q8_0 KVMem, Tier-2 attend_batch, dSpark, and vision integration."
+                                   },
+                                   {
+                                       "id":  "kvmem-tests",
+                                       "path":  "backends/patches/polystrata-poly13-kvmem-tests.patch",
+                                       "sha256":  "3bacf5aba3caf88a96d6dfecac202b0ccd775970dc5289af86f957ab8a835504",
+                                       "requires":  [
+                                                        "inkling2-kvmem"
+                                                    ],
+                                       "after_tree":  "a1c615e96728626fef2ec28f54176024e9477634",
+                                       "source":  "Native C++ KVMem qualification and parity test tools (including window 2..8 DMTP parity in poly_kvmem_mtp_test)."
+                                   },
+                                   {
+                                       "id":  "kvmem-frontend",
+                                       "path":  "backends/patches/polystrata-poly13-kvmem-frontend.patch",
+                                       "sha256":  "3307f2bca4264cf85e1345a52d07b90817dd547a878a6efdc65de30462570a71",
+                                       "requires":  [
+                                                        "kvmem-tests"
+                                                    ],
+                                       "after_tree":  "9ca9389d349da83c44b05192a13cbc6166f897a6",
+                                       "source":  "KVMem Terminal frontend, monitor, live prefill progress, unified auto keep /props, multimodal GeneratedHistory, HIP-only vision elastic guard, and serve Python test suites."
+                                   },
+                                   {
+                                       "id":  "kvmem-generic-user-anchor",
+                                       "path":  "backends/patches/polystrata-poly13-kvmem-generic-user-anchor.patch",
+                                       "sha256":  "50bbd92e20907d0dd8cb948f2e759cb348b7fae5a0c7af189d178abd55981ae6",
+                                       "requires":  [
+                                                        "kvmem-frontend"
+                                                    ],
+                                       "after_tree":  "9e08e6f643d16ccbf9c159fa95c6e09a71231b1b",
+                                       "source":  "Client-agnostic multi-candidate user anchor fallback, unified cold-rebuild capture across tool/resident/pressure paths, ultra-short/multimodal anchor protection, and prompt/image anchor span remapping."
+                                   },
+                                   {
+                                       "id":  "pascal-gtx16-compat",
+                                       "path":  "backends/patches/polystrata-poly13-pascal-gtx16-compat.patch",
+                                       "sha256":  "e41bfc4c8b1177156a9a40802725c3f13c199ae6c302144b74fd90db7a66ed88",
+                                       "requires":  [
+                                                        "kvmem-generic-user-anchor"
+                                                    ],
+                                       "after_tree":  "82742704d30fbb522e91a78760aa047550d31c6e",
+                                       "source":  "Enable Pascal sm_60 (Tesla P100) and sm_61 (GTX 10-series / P40) CUDA 12 builds (guard __grid_constant__ and SM90 TMA under STRATA_EXPERIMENTAL_SM60; use STRATA_DP4A in inkling2.cu) and skip emulated sm_75 WMMA/MMA paths on Turing GPUs without physical Tensor Cores (GTX 16xx / MX450 / MX550) in strata-poly and strata-vision."
+                                   },
+                                   {
+                                       "id":  "prefill-kvmem-timing",
+                                       "path":  "backends/patches/polystrata-poly13-prefill-kvmem-timing.patch",
+                                       "sha256":  "5082aacf77d45ced9432d2a1929facc24ddac49a685d9279300b8c89ae698deb",
+                                       "requires":  [
+                                                        "pascal-gtx16-compat"
+                                                    ],
+                                       "after_tree":  "79e316d350fb444a34e00cad89bb9e1f7e1fb9c0",
+                                       "source":  "Split pure prefill compute time from KVMem management overhead (restore, paging/eviction, checkpoint, recall/tool-refresh) in strata-poly PP/DONE lines, serve timings, and monitor snapshots while preserving end-to-end prompt_ms."
+                                   }
+                               ]
+               },
+    "architecture":  "qwen35moe",
+    "vision_workers":  [
+                           "strata-vision.exe"
+                       ],
+    "backend":  "polystrata",
+    "gpu_backend":  "cuda",
+    "capability_scope":  {
+                             "kv":  [
+                                        "f16",
+                                        "q8_0",
+                                        "int8",
+                                        "int8k",
+                                        "fp8"
+                                    ],
+                             "gpu_count":  1,
+                             "solo_mtp_drafts":  [
+                                                     0,
+                                                     1,
+                                                     2,
+                                                     3
+                                                 ],
+                             "inkling2":  {
+                                              "kv":  [
+                                                         "f16",
+                                                         "fp8",
+                                                         "q8_0"
+                                                     ],
+                                              "speculative_decoding":  true,
+                                              "vision":  true,
+                                              "max_concurrency":  8,
+                                              "batch_mtp":  true,
+                                              "platform":  "windows-cuda",
+                                              "max_retained_sessions":  16
+                                          },
+                             "max_concurrency":  8,
+                             "batch_mtp":  false
+                         },
+    "cuda_archs":  [
+                       "60-real",
+                       "61-real",
+                       "70-real",
+                       "75-real",
+                       "80-real",
+                       "86-real",
+                       "89-real",
+                       "89-virtual"
+                   ],
+    "models_included":  false,
+    "target":  "nvidia-gtx10-16-rtx20-30-40-p100-v100",
+    "architectures":  [
+                          "qwen35moe",
+                          "gemma4",
+                          "inkling2_loop",
+                          "inkling2",
+                          "qwen4exp"
+                      ],
+    "validation":  "provenance/validation.json records configurations actually qualified; packaging alone is not runtime qualification"
+}

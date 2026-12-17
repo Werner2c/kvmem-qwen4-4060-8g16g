@@ -1,0 +1,33 @@
+loading the vision encoder ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] thinking level: none (reasoning_effort in the config; a request, or the settings shared with other apps, can set its own)
+[strata] images: the image encoder starts with the first picture and stops after 120 s without one; it runs on the CPU, and its RAM is free in between ('"elastic": false' in the vision section keeps it running)
+ready: http://127.0.0.1:18200/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 262144 tokens, images on)
+       Monitor: http://127.0.0.1:18200/ in a browser; close this window to stop the model
+KVMEM_SCORING scorer=page-softmax agg=mean lrfu=0 lambda=0.5 top_frac=0.90000000000000002 graph_alpha=0.20000000000000001 sample_thinking=1
+KVMEM_LIMITS query_max_tokens=512 query_replay_max_tokens=2048
+KVMEM_KEEP sink_tokens=1024 recent_tokens=1024 sink_source=auto recent_source=auto
+KVMEM_BLOCKS block_tokens=32
+[strata] answering: 2 of max 8192 tokens, 8.0 tok/s, 1 s
+[strata] done: 3 tokens in 1 s (34.6 tok/s) (stop, cancel=False), expert cache 34.8% hit
+[strata] done: 3 tokens in 0 s (40.0 tok/s) (stop, cancel=False), expert cache 67.8% hit
+[strata] done: 3 tokens in 0 s (73.0 tok/s) (stop, cancel=False), expert cache 81.5% hit
+[strata] reading the prompt: 204 of 13,894 tokens, 7 s so far
+[strata] reading the prompt: 1,225 of 13,894 tokens, 8 s so far
+[strata] reading the prompt: 2,144 of 13,894 tokens, 9 s so far
+[strata] reading the prompt: 3,165 of 13,894 tokens, 10 s so far
+[strata] reading the prompt: 3,777 of 13,894 tokens, 12 s so far
+[strata] reading the prompt: 4,273 of 13,894 tokens, 13 s so far
+[strata] reading the prompt: 4,273 of 13,894 tokens, 23 s so far
+[strata] reading the prompt: 4,729 of 13,894 tokens, 26 s so far
+[strata] reading the prompt: 6,328 of 13,894 tokens, 27 s so far
+[strata] reading the prompt: 7,926 of 13,894 tokens, 29 s so far
+[strata] reading the prompt: 9,753 of 13,894 tokens, 30 s so far
+[strata] reading the prompt: 11,580 of 13,894 tokens, 31 s so far
+[strata] reading the prompt: 12,494 of 13,894 tokens, 32 s so far
+[strata] reading the prompt: 13,407 of 13,894 tokens, 34 s so far
+[strata] reading the prompt: 13,824 of 13,894 tokens, 35 s so far
+[strata] answering: 12 of max 8192 tokens, 11.8 tok/s, 37 s
+[strata] answering: 21 of max 8192 tokens, 9.9 tok/s, 38 s
+[strata] done: 40 tokens in 39 s (13.0 tok/s) (stop, cancel=False), expert cache 35.6% hit

@@ -1,0 +1,102 @@
+{
+ "tag": "v1_overlay_vision",
+ "time": "2026-12-17 04:53:34",
+ "before": {
+  "expert_slots": 3450,
+  "expert_cache_mib": 3967,
+  "vram_free_mib": 136,
+  "gpu_mem_used_mib": 6795
+ },
+ "after_image": {
+  "expert_slots": 1832,
+  "expert_cache_mib": 3967,
+  "vram_free_mib": 1870,
+  "gpu_mem_used_mib": 6299
+ },
+ "image": {
+  "wall_s": 8.801,
+  "ttft_s": 8.428,
+  "prompt_tokens": 350,
+  "output_tokens": 12,
+  "finish": "stop",
+  "gpu_peak_mib": 6571,
+  "ram_peak_mib": 15587,
+  "text": "圆形：红色\n正方形：蓝色\n三角形：绿色",
+  "checks": {
+   "red_circle": true,
+   "blue_square": true,
+   "green_triangle": true
+  },
+  "all_checks": true
+ },
+ "text_after_image": {
+  "label": "after_image",
+  "decode_tok_s": 35.0,
+  "prefill_tok_s": 47.4,
+  "ttft_s": 1.046,
+  "wall_s": 4.479,
+  "out": 120,
+  "text": "固态硬盘（SSD）适合做本地大模型专家权重存储，原因如下：\n\n1. **高读取速度**：SSD顺序读取速度可达数GB/s，能快速加载专家权重，减少推理时的I/O延迟。\n2. **低延迟随机访问**：MoE模型需按需调取特定专家，SSD随机读取性能远优于机械硬盘，适合动态路由场景。\n3. **大容量与紧凑体积**：单盘可达数TB，满足多专家权重存储需求，且功耗低、无机械部件，可靠性高。\n4."
+ },
+ "after_idle": {
+  "expert_slots": 3189,
+  "expert_cache_mib": 3967,
+  "vram_free_mib": 334,
+  "gpu_mem_used_mib": 6591
+ },
+ "text_after_idle": {
+  "label": "after_idle",
+  "decode_tok_s": 72.6,
+  "prefill_tok_s": 117.2,
+  "ttft_s": 0.784,
+  "wall_s": 2.438,
+  "out": 120,
+  "text": "固态硬盘（SSD）适合做本地大模型专家权重存储，原因如下：\n\n1. **高读取带宽**：SSD顺序读取速度可达数GB/s，能快速加载大规模专家权重，减少推理延迟。\n2. **低随机访问延迟**：MoE模型需按需激活特定专家，SSD的微秒级随机读取远优于机械硬盘，适合动态调度。\n3. **高容量密度**：单盘可达数TB，满足多专家、多模型权重存储需求。\n4. **无机械部件，稳定性强**：适合长时间"
+ },
+ "config": {
+  "Backend": "polystrata",
+  "Model": "D:/AI/qwen_model/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-abliterated-00001-of-00002.gguf",
+  "Mmproj": "D:/AI/qwen_model/mmproj-BF16.gguf",
+  "Gpu": "GPU-7f85d5cb-8739-d436-970c-3739855bad00",
+  "Port": 18200,
+  "ListenHost": "127.0.0.1",
+  "Context": 262144,
+  "Budget": 16384,
+  "Reserve": 2048,
+  "HostMiB": 6144,
+  "Prefill": 1024,
+  "MaxTokens": 8192,
+  "KvType": "q8_0",
+  "BlockTokens": 32,
+  "VramReserveMiB": 256,
+  "SpeculativeMode": "mtp",
+  "DraftTokens": 3,
+  "DraftPolicy": "adaptive",
+  "Concurrency": 1,
+  "RetainedSessions": 1,
+  "ThinkingMode": "off",
+  "PreserveThinking": true,
+  "QueryScorer": "page-softmax",
+  "ScoreAggregation": "mean",
+  "GraphAlpha": 0.2,
+  "Lrfu": false,
+  "QueryMaxTokens": 512,
+  "QueryReplayMaxTokens": 2048,
+  "Vision": true,
+  "VisionResidency": "overlay",
+  "VisionTokens": 1024,
+  "CpuVisionIdleSeconds": 300,
+  "WorkerArgs": [
+   "--elastic-experts-headroom",
+   "--elastic-headroom-mib",
+   "128",
+   "--elastic-physical-reserve-mib",
+   "512",
+   "--expert-swaps",
+   "128",
+   "--threads",
+   "16",
+   "--ple-direct"
+  ]
+ }
+}

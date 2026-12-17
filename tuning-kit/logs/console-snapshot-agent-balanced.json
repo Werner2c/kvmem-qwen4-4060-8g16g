@@ -1,0 +1,57 @@
+{
+ "schema_version": 1,
+ "backend": "polystrata",
+ "server_instance": "1797461786.350372",
+ "sampled_at_ms": 1797461787255.4785,
+ "active": [],
+ "recent": [],
+ "queued_count": 0,
+ "dropped_records": 0,
+ "hardware": {
+  "sampled_at_ms": 1797461786442.3,
+  "cpu_percent": 0.0,
+  "ram_used_bytes": 8867766272,
+  "ram_total_bytes": 16898134016,
+  "ram_available_bytes": 8030367744,
+  "system_disk_read_bytes_per_second": null,
+  "gpus": [
+   {
+    "uuid": "GPU-7f85d5cb-8739-d436-970c-3739855bad00",
+    "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "utilization_percent": 5,
+    "used_bytes": 7296339968,
+    "total_bytes": 8585740288,
+    "temperature_c": 59,
+    "power_w": 20.275,
+    "pcie_generation": 4,
+    "pcie_width": 8,
+    "pcie_rx_bytes_per_second": 99328.0
+   }
+  ]
+ },
+ "kvmem": {
+  "host_payload_bytes": null,
+  "disk_payload_bytes": 0,
+  "disk_read_bytes": 0,
+  "disk_written_bytes": 0,
+  "logical_payload_bytes": null,
+  "physical_payload_bytes": null,
+  "sharing_credit_bytes": null,
+  "shared_forks": null,
+  "logical_state_bytes": null,
+  "physical_state_bytes": null,
+  "state_sharing_credit_bytes": null,
+  "state_references": null,
+  "sampled_at_ms": null,
+  "sampling_scope": "request_end",
+  "host_payload_budget_bytes": 6442450944,
+  "disk_payload_budget_bytes": 0,
+  "retained_sessions": null,
+  "retained_records": null,
+  "history_evictions": null,
+  "history_hits": null,
+  "own_history_hits": null,
+  "shared_history_hits": null,
+  "history_misses": null
+ }
+}
